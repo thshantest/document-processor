@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pylint.basic]
+good-names = ["db", "id"]
+
+[tool.pylint."messages control"]
+disable = [
+    "invalid-name",
+    "too-few-public-methods",
+]

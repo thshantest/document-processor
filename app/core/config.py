@@ -1,6 +1,11 @@
+"""Application configuration settings."""
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+
 class Settings(BaseSettings):
+    """Manage application configuration using environment variables."""
+
     db_host: str
     db_port: int = 3306
     db_user: str
@@ -8,5 +13,6 @@ class Settings(BaseSettings):
     db_name: str
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
 
 settings = Settings()

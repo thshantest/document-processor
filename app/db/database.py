@@ -1,5 +1,10 @@
-from sqlalchemy import create_engine, URL
+"""Database engine, session factory, and dependency configuration."""
+
+from collections.abc import Generator
+
+from sqlalchemy import URL, create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
+
 from app.core.config import settings
 
 database_url = URL.create(
@@ -13,19 +18,18 @@ database_url = URL.create(
 
 engine = create_engine(url=database_url, pool_pre_ping=True)
 
-sessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+
 
 class Base(DeclarativeBase):
-    pass
+    """Base class inherited by all SQLAlchemy models."""
 
-def get_db():
-    db = sessionLocal()
+
+def get_db() -> Generator:
+    """Provide a database session and close it after the request."""
+    db = SessionLocal()
 
     try:
         yield db
     finally:
         db.close()
-
-
-
-

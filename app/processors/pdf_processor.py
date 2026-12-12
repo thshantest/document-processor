@@ -1,3 +1,5 @@
+"""PDF validation and text extraction functionality."""
+
 import fitz
 
 
@@ -18,19 +20,16 @@ class PasswordProtectedPDFError(PDFProcessingError):
 
 
 def extract_text_from_pdf(pdf_content: bytes) -> str:
+    """Extract text from a PDF and handle invalid or unsupported documents."""
+
     pdf_document = None
 
     try:
-        # Open PDF directly from memory
-        pdf_document = fitz.open(
-            stream=pdf_content,
-            filetype="pdf"
-        )
+        # Open PDF directly from memory.
+        pdf_document = fitz.open(stream=pdf_content, filetype="pdf")
 
         if pdf_document.needs_pass:
-            raise PasswordProtectedPDFError(
-                "Password-protected PDFs are not supported."
-            )
+            raise PasswordProtectedPDFError("Password-protected PDFs are not supported.")
 
         if pdf_document.page_count == 0:
             raise BlankPDFError("PDF contains no pages.")
@@ -46,9 +45,7 @@ def extract_text_from_pdf(pdf_content: bytes) -> str:
         final_text = "\n".join(extracted_text).strip()
 
         if not final_text:
-            raise BlankPDFError(
-                "PDF contains no extractable text."
-            )
+            raise BlankPDFError("PDF contains no extractable text.")
 
         return final_text
 
@@ -56,9 +53,7 @@ def extract_text_from_pdf(pdf_content: bytes) -> str:
         raise
 
     except Exception as exc:
-        raise InvalidPDFError(
-            "Invalid or corrupted PDF file."
-        ) from exc
+        raise InvalidPDFError("Invalid or corrupted PDF file.") from exc
 
     finally:
         if pdf_document is not None:
