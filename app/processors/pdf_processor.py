@@ -1,6 +1,6 @@
 """PDF validation and text extraction functionality."""
 
-import fitz
+import pymupdf
 
 
 class PDFProcessingError(Exception):
@@ -26,7 +26,7 @@ def extract_text_from_pdf(pdf_content: bytes) -> str:
 
     try:
         # Open PDF directly from memory.
-        pdf_document = fitz.open(stream=pdf_content, filetype="pdf")
+        pdf_document = pymupdf.open(stream=pdf_content, filetype="pdf")
 
         if pdf_document.needs_pass:
             raise PasswordProtectedPDFError("Password-protected PDFs are not supported.")
