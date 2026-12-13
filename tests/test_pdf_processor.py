@@ -1,3 +1,5 @@
+"""Unit tests for PDF text extraction and validation."""
+
 import pymupdf
 import pytest
 
@@ -10,6 +12,8 @@ from app.processors.pdf_processor import (
 
 
 def create_pdf(text: str = "") -> bytes:
+    """Generate a PDF in memory for testing."""
+
     document = pymupdf.open()
 
     page = document.new_page()
@@ -24,6 +28,7 @@ def create_pdf(text: str = "") -> bytes:
 
 
 def test_extract_text_from_validpdf():
+    """Verify text extraction from a valid PDF."""
 
     pdf_content = create_pdf("Hello from Pytest")
 
@@ -33,6 +38,7 @@ def test_extract_text_from_validpdf():
 
 
 def test_extract_text_from_blankpdf():
+    """Verify that a blank PDF raises BlankPDFError."""
 
     pdf_content = create_pdf()
 
@@ -41,7 +47,7 @@ def test_extract_text_from_blankpdf():
 
 
 def test_extract_text_from_invalidpdf():
-
+    """Verify that a corrupted PDF raises InvalidPDFError."""
     pdf_content = b"This is a invalid pdf doc"
 
     with pytest.raises(InvalidPDFError):
@@ -57,7 +63,7 @@ def test_extract_text_from_invalid_content():
 
 
 def test_extract_text_from_protectedpdf():
-
+    """Verify that password-protected PDFs raise PasswordProtectedPDFError."""
     document = pymupdf.open()
     document.new_page()
 
