@@ -16,7 +16,7 @@ app.include_router(documents_router, prefix="/api/v1")
 @app.get("/")
 def home():
     """Return the welcome message and application status."""
-    return {"message": "Welcome to document processing app!", "status": "running"}
+    return {"message": "Welcome to document processing app!", "status": "success"}
 
 
 @app.get("/health")
