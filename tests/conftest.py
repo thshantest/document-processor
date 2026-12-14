@@ -8,7 +8,6 @@ from sqlalchemy.pool import StaticPool
 
 from app.db.database import Base, get_db
 from app.main import app
-from app.models.document import Document
 
 
 @pytest.fixture
