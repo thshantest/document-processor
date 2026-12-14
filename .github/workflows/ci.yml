@@ -1,17 +1,18 @@
-name: Document Processing API
+
+name: Document Processing API CI
 
 on:
-    push:
-      branches:
-        - main
+  push:
+    branches:
+      - main
 
-    pull_request:
-      branches:
-        - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
-    quality_checks:
-      runs-on: ubuntu-latest
+  quality-checks:
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -24,21 +25,17 @@ jobs:
 
       - name: Install dependencies
         run: |
-         python -m pip install --upgrade pip
-         pip install -r requirements.txt
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
       - name: Run Pylint
-        run: |
-          python -m pylint --source-roots=. app
+        run: python -m pylint --source-roots=. app
 
-      - name: Run Ruff check
-        run: |
-          ruff check app tests
+      - name: Run Ruff lint checks
+        run: ruff check app tests
 
       - name: Check Ruff formatting
-        run: |
-          ruff format --check app tests
+        run: ruff format --check app tests
 
       - name: Run Pytest
-        run: |
-           pytest -v
+        run: pytest -v
