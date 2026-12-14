@@ -1,0 +1,44 @@
+
+services:
+  api:
+    build: .
+    image: document-processor:latest
+    container_name: document-processor
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    volumes:
+      - document_uploads:/app/uploads
+
+  db:
+    image: mariadb:10.11
+    container_name: document-processor-db
+
+    ports:
+      - "3307:3306"
+
+    env_file:
+      - .env
+
+    volumes:
+      - document_db_data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  document_uploads:
+    external: true
+
+  document_db_data:
